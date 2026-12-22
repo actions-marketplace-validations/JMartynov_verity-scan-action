@@ -97,6 +97,7 @@ jobs:
 | `fail-on-severity` | Return non-zero when a finding meets or exceeds this severity (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `INFO`, or `NONE`). | `false` | `'HIGH'` |
 | `offline` | Run in offline mode (use cached snapshots only). | `false` | `'false'` |
 | `live-probe` | Actively probe configured MCP servers (opt-in). | `false` | `'false'` |
+| `explain` | Opt-in plain-English finding triage rationale via `verity scan --explain` (requires `verity-pro` in `extra-packages`). | `false` | `'false'` |
 | `upload-sarif` | Upload SARIF to GitHub Code Scanning (requires Pro SARIF exporter). | `false` | `'true'` |
 | `sarif-category` | SARIF category label. | `false` | `'verity-mcp-scan'` |
 | `diff-pr` | Only report findings introduced by this PR. | `false` | `'false'` |
@@ -129,7 +130,7 @@ Shift left by running the same deterministic checks locally before committing vi
 ```yaml
 repos:
   - repo: https://github.com/JMartynov/verityredteam-free
-    rev: v0.4.2
+    rev: v0.4.4
     hooks:
       # Scan staged Python, JSON, and YAML files offline
       - id: verity-scan
